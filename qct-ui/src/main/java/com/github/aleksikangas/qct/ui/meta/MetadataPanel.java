@@ -12,6 +12,9 @@ import net.miginfocom.swing.MigLayout;
 import javax.swing.*;
 
 public final class MetadataPanel extends JPanel {
+  private static final String LAYOUT_CONSTRAINTS = "insets 0";
+  private static final String COLUMN_CONSTRAINTS = "[][fill, grow]";
+
   private final JTextField magicNumberField = new JTextField();
   private final JTextField fileFormatVersionField = new JTextField();
   private final JTextField widthField = new JTextField();
@@ -44,7 +47,7 @@ public final class MetadataPanel extends JPanel {
   // --- Extended Data ---
 
   public MetadataPanel(final QctFileManager qctFileManager) {
-    super(new MigLayout("fill, insets 4 10 4 10, gap 10", "[][fill, grow]", ""));
+    super(new MigLayout("fill, insets 4 10 4 10, gap 10", COLUMN_CONSTRAINTS, ""));
     setBorder(BorderFactory.createTitledBorder("Metadata"));
 
     magicNumberField.setEnabled(false);
@@ -230,7 +233,7 @@ public final class MetadataPanel extends JPanel {
     private final JTextField eastField = new JTextField();
 
     private DatumShiftPanel() {
-      super(new MigLayout("insets 0", "[][fill, grow]", "[][]"));
+      super(new MigLayout(LAYOUT_CONSTRAINTS, COLUMN_CONSTRAINTS, "[][]"));
 
       northField.setEnabled(false);
       eastField.setEnabled(false);
@@ -259,7 +262,7 @@ public final class MetadataPanel extends JPanel {
     private final JTextField serialNumberField = new JTextField();
 
     public LicenseInformationPanel() {
-      super(new MigLayout("insets 0", "[][fill, grow]", "[][][]"));
+      super(new MigLayout(LAYOUT_CONSTRAINTS, COLUMN_CONSTRAINTS, "[][][]"));
 
       identifierField.setEnabled(false);
       serialNumberField.setEnabled(false);
@@ -289,7 +292,7 @@ public final class MetadataPanel extends JPanel {
 
 
     public DigitalMapShopPanel() {
-      super(new MigLayout("insets 0", "[][fill, grow]", "[][]"));
+      super(new MigLayout(LAYOUT_CONSTRAINTS, COLUMN_CONSTRAINTS, "[][]"));
 
       sizeField.setEnabled(false);
       qc3UrlField.setEnabled(false);
@@ -315,7 +318,7 @@ public final class MetadataPanel extends JPanel {
 
   private static final class MapOutlinePanel extends JPanel {
     private MapOutlinePanel() {
-      super(new MigLayout("insets 0", "[][fill, grow]", ""));
+      super(new MigLayout(LAYOUT_CONSTRAINTS, COLUMN_CONSTRAINTS, ""));
     }
 
     private void onMetadata(final Metadata metadata) {

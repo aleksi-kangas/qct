@@ -4,6 +4,7 @@
 
 package com.github.aleksikangas.qct.core.image.tile.pp;
 
+import com.github.aleksikangas.qct.core.exception.QctRuntimeException;
 import com.github.aleksikangas.qct.core.image.tile.ImageTile;
 import com.github.aleksikangas.qct.core.image.tile.color.SubPalette;
 import com.github.aleksikangas.qct.core.image.tile.color.decoder.SubPaletteDecoder;
@@ -27,6 +28,7 @@ public final class PixelPackingDecoder {
                                          final SubPalette subPalette,
                                          final int pixelDataByteOffset) {
     final int bitsPerPixel = subPalette.bitsRequiredToIndex();
+    if (bitsPerPixel == 0) throw new QctRuntimeException("bitsPerPixel was 0, unable to decode Pixel-Packing tile");
     final int pixelsPerBlock = PixelPackingLayout.BLOCK_SIZE_BITS / bitsPerPixel;
     final int pixelDataByteCount = PixelPackingLayout.pixelDataByteCount(subPalette);
     final int[] packedBytes = qctReader.readBytes(pixelDataByteOffset, pixelDataByteCount);

@@ -35,7 +35,8 @@ public final class MetadataDecoder {
                         FlagDecoder.decode(qctReader, Math.toIntExact(Metadata.BYTE_OFFSET + 0x40L)),
                         qctReader.readStringFromPointer(Math.toIntExact(Metadata.BYTE_OFFSET + 0x44L)),
                         qctReader.readInt(Math.toIntExact(Metadata.BYTE_OFFSET + 0x48L)),
-                        Instant.ofEpochSecond(qctReader.readInt(Math.toIntExact(Metadata.BYTE_OFFSET + 0x4CL))),
+                        Instant.ofEpochSecond(Integer.toUnsignedLong(qctReader.readInt(Math.toIntExact(Metadata.BYTE_OFFSET +
+                                                                                                       0x4CL)))),
                         ExtendedDataDecoder.decodeFromPointer(qctReader, Math.toIntExact(Metadata.BYTE_OFFSET + 0x54L)),
                         MapOutlineDecoder.decode(qctReader, Math.toIntExact(Metadata.BYTE_OFFSET + 0x58L)));
   }

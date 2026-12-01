@@ -5,6 +5,7 @@
 package com.github.aleksikangas.qct.core.image.tile.color;
 
 import com.github.aleksikangas.qct.core.color.Palette;
+import com.github.aleksikangas.qct.core.exception.QctRuntimeException;
 import com.github.aleksikangas.qct.core.image.tile.ImageTile;
 import com.github.aleksikangas.qct.core.image.tile.ImageTile.Encoding;
 import com.google.common.base.Preconditions;
@@ -83,6 +84,7 @@ public record SubPalette(Encoding encoding,
    * @return the main {@link Palette} index
    */
   public int paletteIndexOf(final int subPaletteIndex) {
+    Preconditions.checkElementIndex(subPaletteIndex, paletteIndices.length, "subPaletteIndex out of bounds");
     return paletteIndices[subPaletteIndex];
   }
 
@@ -92,7 +94,7 @@ public record SubPalette(Encoding encoding,
         return i;
       }
     }
-    throw new IllegalArgumentException("Palette index " + mainPaletteIndex + " not found in sub-palette");
+    throw new QctRuntimeException("Palette index " + mainPaletteIndex + " not found in sub-palette");
   }
 
   public static SubPalette forPixelPacking(final ImageTile imageTile) {
