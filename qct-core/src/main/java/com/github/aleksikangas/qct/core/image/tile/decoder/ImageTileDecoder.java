@@ -7,6 +7,7 @@ package com.github.aleksikangas.qct.core.image.tile.decoder;
 import com.github.aleksikangas.qct.core.image.tile.ImageTile;
 import com.github.aleksikangas.qct.core.image.tile.encoder.ImageTileEncoder;
 import com.github.aleksikangas.qct.core.image.tile.huffman.HuffmanDecoder;
+import com.github.aleksikangas.qct.core.image.tile.pp.PixelPackingDecoder;
 import com.github.aleksikangas.qct.core.image.tile.rle.RleDecoder;
 import com.github.aleksikangas.qct.core.image.tile.utils.ImageTileInterlacer;
 import com.github.aleksikangas.qct.core.utils.QctReader;
@@ -20,7 +21,7 @@ public final class ImageTileDecoder {
     final ImageTile.Encoding encoding = encodingOf(qctReader, byteOffset);
     final ImageTile decodedImageTile = switch (encoding) {
       case HUFFMAN_CODING -> HuffmanDecoder.decode(qctReader, byteOffset);
-      case PIXEL_PACKING -> placeholderImageTile(ImageTile.Encoding.PIXEL_PACKING);
+      case PIXEL_PACKING -> PixelPackingDecoder.decode(qctReader, byteOffset);
       case RUN_LENGTH_ENCODING -> RleDecoder.decode(qctReader, byteOffset);
     };
     return new ImageTile(decodedImageTile.encoding(),
@@ -36,16 +37,6 @@ public final class ImageTileDecoder {
       return ImageTile.Encoding.PIXEL_PACKING;
     }
     return ImageTile.Encoding.RUN_LENGTH_ENCODING;
-  }
-
-  private static ImageTile placeholderImageTile(final ImageTile.Encoding encoding) {
-    final var paletteIndices = new int[ImageTile.HEIGHT][ImageTile.WIDTH];
-    for (int y = 0; y < ImageTile.HEIGHT; ++y) {
-      for (int x = 0; x < ImageTile.WIDTH; ++x) {
-        paletteIndices[y][x] = 0;
-      }
-    }
-    return new ImageTile(encoding, paletteIndices);
   }
 
   private ImageTileDecoder() {
