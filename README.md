@@ -26,6 +26,9 @@ UK. All map rights reserved by Ordnance Survey.*
     - [x] [Run-Length-Encoded (RLE)](http://en.wikipedia.org/wiki/Run-length_encoding) tiles
     - [x] [Huffman-Coded](http://en.wikipedia.org/wiki/Huffman_coding) tiles
     - [x] *Pixel-Packed* tiles
+- **Export Formats**
+    - [x] PNG
+    - [ ] GeoTIFF
 
 ##### Acknowledgements
 
