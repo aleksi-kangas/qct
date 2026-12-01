@@ -4,6 +4,7 @@
 
 package com.github.aleksikangas.qct.core.image.tile.color;
 
+import com.github.aleksikangas.qct.core.exception.QctRuntimeException;
 import com.github.aleksikangas.qct.core.image.tile.ImageTile;
 import com.github.aleksikangas.qct.core.image.tile.color.decoder.SubPaletteDecoder;
 import com.github.aleksikangas.qct.core.image.tile.color.encoder.SubPaletteEncoder;
@@ -124,7 +125,7 @@ class SubPaletteTest {
     @Test
     void subPaletteIndexOfNotFound() {
       final var subPalette = new SubPalette(Encoding.RUN_LENGTH_ENCODING, new int[]{ 10, 20, 30 });
-      assertThrows(IllegalArgumentException.class, () -> subPalette.subPaletteIndexOf(999));
+      assertThrows(QctRuntimeException.class, () -> subPalette.subPaletteIndexOf(999));
     }
   }
 
